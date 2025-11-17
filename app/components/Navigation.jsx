@@ -9,7 +9,7 @@ export default function Navigation() {
       <div className="container mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
           <div className="text-2xl font-bold text-gray-800">
-            <span className="text-blue-600">Khánh Nhi</span> 
+            <span className="text-blue-600">HPBN</span> 
           </div>
           <div className="hidden md:flex space-x-8">
             <a href="#home" className="nav-link text-gray-700 hover:text-blue-600 font-medium">Trang chủ</a>

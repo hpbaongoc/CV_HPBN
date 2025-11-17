@@ -1,95 +1,90 @@
-'use client';
-import PokemonExplorer from './PokemonExplorer';
-import WeatherDashboard from './WeatherDashboard';
-import CurrencyExchange from './CurrencyExchange';
+import React from 'react'; 
 
-export default function Projects() {
+const Projects = () => {
+  const projects = [
+    {
+      title: 'Website Cá Nhân',
+      description: 'Trang web cá nhân giới thiệu bản thân và các dự án đã thực hiện.',
+      technologies: ['React', 'Tailwind CSS', 'JavaScript'],
+      gradient: 'from-blue-400 to-purple-500',
+      // SỬA: Icon đã được áp dụng lớp icon-md (w-12 h-12) qua CSS
+      icon: (
+        <svg className="icon-md text-white" fill="currentColor" viewBox="0 0 24 24">
+          {/* Star Icon */}
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      )
+    },
+    {
+      title: 'Ứng dụng Quản lý Học tập',
+      description: 'Ứng dụng giúp quản lý thời gian học tập và theo dõi tiến độ.',
+      technologies: ['Python', 'Tkinter', 'SQLite'],
+      gradient: 'from-green-400 to-blue-500',
+      icon: (
+        <svg className="icon-md text-white" fill="currentColor" viewBox="0 0 24 24">
+          {/* Clipboard Icon */}
+          <path d="M15 3h2a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h2m4 0V1h-2v2m4 0v2H7v-2h4zM7 8h10M7 12h10M7 16h6"/>
+        </svg>
+      )
+    },
+    {
+      title: 'Hệ thống IoT Giám sát',
+      description: 'Hệ thống giám sát môi trường và thu thập dữ liệu qua cảm biến.',
+      technologies: ['C++', 'Arduino', 'MQTT', 'Node-RED'],
+      gradient: 'from-red-400 to-yellow-500',
+      icon: (
+        <svg className="icon-md text-white" fill="currentColor" viewBox="0 0 24 24">
+          {/* Chip Icon */}
+          <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm-3-3h6v-6H9v6zm2-4h2v2h-2v-2z"/>
+        </svg>
+      )
+    }
+  ];
+
   return (
-    <section id="projects" className="py-20 bg-gradient-to-br from-gray-50 to-white">
-      <div className="container mx-auto px-6">
+    <section id="projects" className="py-20 bg-gray-100">
+      {/* SỬA: Dùng lớp section-container */}
+      <div className="section-container">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">✨ Dự án nổi bật ✨</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-teal-400 mx-auto rounded-full"></div>
-          <p className="text-gray-600 mt-4">Khám phá những dự án thú vị tôi đã tạo ra</p>
+          {/* SỬA: Dùng lớp section-heading */}
+          <h2 className="section-heading">Dự Án</h2>
+          {/* SỬA: Dùng lớp section-divider */}
+          <div className="section-divider"></div>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-10">
-          <PokemonExplorer />
-          <WeatherDashboard />
-          <CurrencyExchange />
-        </div>
-
-        {/* Academic Projects */}
-        <div className="mt-20">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">Dự án học thuật</h2>
-            <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <AcademicProject 
-              icon="🧠"
-              title="Phân tích & Phân loại tín hiệu EEG"
-              description="Xử lý, trích xuất đặc trưng và phân loại tín hiệu EEG bằng các mô hình KNN, SVM."
-              tags={['Python', 'MATLAB', 'Scikit-learn']}
-              color="indigo"
-            />
-            <AcademicProject 
-              icon="📈"
-              title="Phân tích FDI tại Việt Nam"
-              description="Phân tích dữ liệu FDI (2010–2023), trực quan hóa bằng Matplotlib và đưa ra đề xuất chiến lược."
-              tags={['Python', 'Pandas', 'Matplotlib']}
-              color="green"
-            />
-            <AcademicProject 
-              icon="🗑️"
-              title="Thùng rác thông minh"
-              description="Hệ thống thùng rác tự động dùng vi điều khiển ATmega128, cảm biến siêu âm và lập trình C."
-              tags={['ATmega128', 'C Programming', 'Sensor System']}
-              color="orange"
-            />
-          </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project, index) => (
+            <div 
+              key={index} 
+              // SỬA: Thêm shadow-xl để nổi bật hơn, giữ lại card-hover
+              className="bg-white rounded-2xl overflow-hidden card-hover shadow-xl" 
+            >
+              <div className={`h-56 bg-gradient-to-br ${project.gradient} flex items-center justify-center`}>
+                {project.icon}
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-800 mb-2">{project.title}</h3>
+                <p className="text-gray-600 mb-4">{project.description}</p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.technologies.map((tech, techIndex) => (
+                    <span 
+                      key={techIndex}
+                      // SỬA: Thẻ tag mượt mà hơn với bo tròn lớn hơn (rounded-full)
+                      className="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <a href="#" className="text-purple-600 font-medium hover:text-purple-700 transition-colors">
+                  Xem chi tiết →
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
-}
+};
 
-function AcademicProject({ icon, title, description, tags, color }) {
-  const colorClasses = {
-    indigo: 'text-indigo-500',
-    green: 'text-green-600',
-    orange: 'text-orange-500'
-  };
-
-  const tagColors = {
-    Python: 'bg-blue-100 text-blue-800',
-    MATLAB: 'bg-purple-100 text-purple-800',
-    'Scikit-learn': 'bg-green-100 text-green-800',
-    Pandas: 'bg-yellow-100 text-yellow-800',
-    Matplotlib: 'bg-blue-100 text-blue-800',
-    ATmega128: 'bg-orange-100 text-orange-800',
-    'C Programming': 'bg-blue-100 text-blue-800',
-    'Sensor System': 'bg-gray-100 text-gray-800'
-  };
-
-  return (
-    <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-2xl transition duration-300">
-      <div className={`text-4xl mb-4 ${colorClasses[color]}`}>
-        {icon}
-      </div>
-      <h3 className="text-xl font-bold text-gray-800 mb-3">{title}</h3>
-      <p className="text-gray-600 mb-4">{description}</p>
-      <div className="flex flex-wrap gap-2">
-        {tags.map((tag, index) => (
-          <span 
-            key={index}
-            className={`${tagColors[tag] || 'bg-gray-100 text-gray-800'} px-2 py-1 rounded text-xs`}
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+export default Projects;
